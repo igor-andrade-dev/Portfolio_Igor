@@ -55,17 +55,9 @@
                         {{ item.label }}
                     </a>
                 }
-                <details class="resume-menu">
-                    <summary>{{ text().ui.resume }}</summary>
-                    <div>
-                        <a [href]="text().links.resumePt" download>{{
-                            text().ui.resumePt
-                        }}</a>
-                        <a [href]="text().links.resumeEn" download>{{
-                            text().ui.resumeEn
-                        }}</a>
-                    </div>
-                </details>
+                <a [href]="resumeHref()" download (click)="close()">{{
+                    text().ui.resume
+                }}</a>
             </nav>
         </div>
     </div>

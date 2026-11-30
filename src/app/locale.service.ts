@@ -17,21 +17,39 @@ export class LocaleService {
         effect(() => {
             const lang = this.lang();
             this.document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
-            try {
-                this.document.defaultView?.localStorage.setItem(storageKey, lang);
-            } catch {
-                // Preferência visual apenas. A página continua no idioma escolhido nesta visita.
-            }
         });
     }
 
     use(lang: LocaleId): void {
         this.lang.set(lang);
+        try {
+            this.document.defaultView?.localStorage.setItem(storageKey, lang);
+        } catch {
+            // A escolha manual continua valendo nesta visita se o armazenamento falhar.
+        }
     }
 
     private read(): LocaleId {
+        return this.storedPreference() ?? this.browserLocale();
+    }
+
+    private storedPreference(): LocaleId | null {
         try {
-            return this.document.defaultView?.localStorage.getItem(storageKey) === 'en' ? 'en' : 'pt';
+            const value = this.document.defaultView?.localStorage.getItem(storageKey);
+            return value === 'pt' || value === 'en' ? value : null;
+        } catch {
+            return null;
+        }
+    }
+
+    private browserLocale(): LocaleId {
+        try {
+            const navigator = this.document.defaultView?.navigator;
+            const tag = `${navigator?.language || navigator?.languages?.[0] || ''}`.trim();
+            if (!tag) {
+                return 'pt';
+            }
+            return tag.toLowerCase().split('-')[0] === 'pt' ? 'pt' : 'en';
         } catch {
             return 'pt';
         }

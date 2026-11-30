@@ -110,11 +110,8 @@ export interface PortfolioContent {
         close: string;
         navLabel: string;
         resume: string;
-        resumePt: string;
-        resumeEn: string;
         viewExperience: string;
         viewStudies: string;
-        downloadResume: string;
         contactCta: string;
         photoAlt: string;
         aboutTitle: string;
@@ -144,7 +141,6 @@ export interface PortfolioContent {
         openMaterial: string;
         contactTitle: string;
         contactBody: string;
-        currentResume: string;
         email: string;
     };
     caseStudy: {
@@ -188,8 +184,8 @@ export const sitePt: PortfolioContent = {
         linkedin: 'https://www.linkedin.com/in/igor-andrade-dev/',
         github: 'https://github.com/igor-andrade-dev',
         devto: 'https://dev.to/igordevfullstack',
-        resumePt: 'assets/resume/Igor_Pt_Br.pdf',
-        resumeEn: 'assets/resume/Igor_EN.pdf',
+        resumePt: 'assets/resume/Igor_Andrade_Backend.pdf',
+        resumeEn: 'assets/resume/Igor_Andrade_Backend_EN.pdf',
         photo: 'assets/igor.jpg',
         regulatrackRepo: 'https://github.com/igor-andrade-dev/RegulaTrack',
         regulatrackApp: 'https://regulatrack.duckdns.org',
@@ -665,11 +661,8 @@ export const sitePt: PortfolioContent = {
         close: 'Fechar',
         navLabel: 'Seções do portfólio',
         resume: 'Currículo',
-        resumePt: 'Português (PDF)',
-        resumeEn: 'Inglês (PDF)',
         viewExperience: 'Ver experiência',
         viewStudies: 'Ver estudos técnicos',
-        downloadResume: 'Currículo (PDF)',
         contactCta: 'Contato',
         photoAlt: 'Retrato de Igor Andrade',
         aboutTitle: 'Como trabalho',
@@ -707,7 +700,6 @@ export const sitePt: PortfolioContent = {
         contactTitle: 'Contato',
         contactBody:
             'Aberto a oportunidades nas áreas de Backend, Application Security e Security Engineering.',
-        currentResume: 'Currículo em português',
         email: 'E-mail',
     },
     caseStudy: {

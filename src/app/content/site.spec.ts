@@ -12,8 +12,12 @@ describe('conteúdo do portfólio', () => {
     it('preserva fotografia, currículos e links públicos nos dois idiomas', () => {
         for (const site of locales) {
             expect(site.links.photo).toBe('assets/igor.jpg');
-            expect(site.links.resumePt).toBe('assets/resume/Igor_Pt_Br.pdf');
-            expect(site.links.resumeEn).toBe('assets/resume/Igor_EN.pdf');
+            expect(site.links.resumePt).toBe(
+                'assets/resume/Igor_Andrade_Backend.pdf'
+            );
+            expect(site.links.resumeEn).toBe(
+                'assets/resume/Igor_Andrade_Backend_EN.pdf'
+            );
             expect(site.links.linkedin).toBe(
                 'https://www.linkedin.com/in/igor-andrade-dev/'
             );

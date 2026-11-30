@@ -202,52 +202,6 @@ nav a:hover {
     color: var(--text);
 }
 
-.resume-menu {
-    position: relative;
-}
-
-.resume-menu summary {
-    color: var(--muted);
-    cursor: pointer;
-    list-style: none;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    font-size: 0.9rem;
-    white-space: nowrap;
-}
-
-.resume-menu summary:hover {
-    color: var(--text);
-}
-
-.resume-menu summary::-webkit-details-marker {
-    display: none;
-}
-
-.resume-menu div {
-    position: absolute;
-    right: 0;
-    top: calc(100% - 0.15rem);
-    min-width: 12rem;
-    padding: 0.4rem;
-    background: var(--card);
-    border: 1px solid var(--line-strong);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-}
-
-.resume-menu a {
-    display: block;
-    padding: 0.55rem 0.7rem;
-    border-radius: 8px;
-    color: var(--text);
-}
-
-.resume-menu a:hover {
-    background: rgba(255, 255, 255, 0.05);
-}
-
 .hero {
     padding: clamp(2rem, 4.5vw, 3.25rem) 0 clamp(1.75rem, 3.5vw, 2.5rem);
 }
@@ -1079,17 +1033,10 @@ h1 {
         display: flex;
     }
 
-    nav a,
-    .resume-menu summary {
+    nav a {
         min-height: 44px;
         display: flex;
         align-items: center;
-    }
-
-    .resume-menu div {
-        position: static;
-        box-shadow: none;
-        margin-bottom: 0.4rem;
     }
 }
 

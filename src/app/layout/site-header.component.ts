@@ -26,4 +26,10 @@ export class SiteHeaderComponent {
     protected close(): void {
         this.open.set(false);
     }
+
+    protected resumeHref(): string {
+        return this.locale.lang() === 'en'
+            ? this.text().links.resumeEn
+            : this.text().links.resumePt;
+    }
 }

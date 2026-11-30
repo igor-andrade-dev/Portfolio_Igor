@@ -21,10 +21,4 @@ export class HomeComponent {
     protected readonly supportingProjects = computed(() =>
         this.text().projects.filter((project) => project.tier === 'supporting')
     );
-
-    protected resumeHref(): string {
-        return this.locale.lang() === 'en'
-            ? this.text().links.resumeEn
-            : this.text().links.resumePt;
-    }
 }

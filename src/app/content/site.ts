@@ -9,6 +9,16 @@ export interface ContentLink {
     internal: boolean;
 }
 
+export type ProjectTier = 'featured' | 'production' | 'supporting';
+
+export interface ArchitectureNode {
+    layer: string;
+    label: string;
+    detail: string;
+    protocol?: string;
+    boundary?: boolean;
+}
+
 export interface PortfolioContent {
     name: string;
     role: string;
@@ -61,19 +71,25 @@ export interface PortfolioContent {
     }[];
     projects: {
         id: string;
+        tier: ProjectTier;
         badge: string;
         title: string;
         kicker: string;
         summary: string;
         problem: string;
         contribution: string;
+        securityControls?: string[];
         technologies: string[];
         status: string;
         casePath?: string;
         links: ContentLink[];
     }[];
     stack: { title: string; note: string; items: string[] }[];
-    securityPoints: string[];
+    securityPillars: {
+        tag: string;
+        title: string;
+        description: string;
+    }[];
     labs: {
         name: string;
         category: string;
@@ -84,7 +100,7 @@ export interface PortfolioContent {
         status: string;
         href: string;
     }[];
-    flow: { label: string; detail: string }[];
+    flow: ArchitectureNode[];
     migrations: string[];
     ui: {
         skip: string;
@@ -96,19 +112,27 @@ export interface PortfolioContent {
         resume: string;
         resumePt: string;
         resumeEn: string;
-        viewProjects: string;
+        viewExperience: string;
+        viewStudies: string;
         downloadResume: string;
         contactCta: string;
         photoAlt: string;
         aboutTitle: string;
         experienceTitle: string;
-        educationTitle: string;
+        experienceIntro: string;
         credentialsTitle: string;
+        educationTitle: string;
         projectsTitle: string;
+        projectsIntro: string;
+        productionTitle: string;
+        supportingTitle: string;
         problem: string;
         contribution: string;
+        architectureLabel: string;
+        securityControlsLabel: string;
         state: string;
         stackTitle: string;
+        stackIntro: string;
         securityTitle: string;
         securityBody: string[];
         labsTitle: string;
@@ -137,6 +161,8 @@ export interface PortfolioContent {
         architecture: string;
         authTitle: string;
         auth: string[];
+        securityControlsTitle: string;
+        securityControls: string[];
         featuresTitle: string;
         features: string[];
         databaseTitle: string;
@@ -153,10 +179,10 @@ export interface PortfolioContent {
 
 export const sitePt: PortfolioContent = {
     name: 'Igor Andrade',
-    role: 'Desenvolvedor de Software | Backend, Cloud & Application Security',
+    role: 'Desenvolvedor de Software · Backend, Application Security & Cloud',
     heroDescription:
-        'Desenvolvo, mantenho e evoluo aplicações web e sistemas de negócio, integrando backend, infraestrutura e segurança de aplicações.',
-    impact: 'Construo sistemas, resolvo problemas e penso em segurança desde a arquitetura.',
+        'Desenvolvo e mantenho sistemas web, trabalhando principalmente no backend com regras de negócio, bancos de dados relacionais, permissões de acesso, ambiente Linux/AWS e investigação de falhas.',
+    impact: 'Desenvolvimento backend, investigação de falhas e segurança aplicada no código.',
     email: 'igormtba@gmail.com',
     links: {
         linkedin: 'https://www.linkedin.com/in/igor-andrade-dev/',
@@ -178,30 +204,30 @@ export const sitePt: PortfolioContent = {
     },
     seo: {
         home: {
-            title: 'Igor Andrade | Desenvolvimento de Software, Backend, Cloud e Segurança',
+            title: 'Igor Andrade | Desenvolvedor de Software — Backend, Application Security e Cloud',
             description:
-                'Conheça a experiência de Igor Andrade em sistemas web, seus projetos de backend e cloud e sua prática em segurança de aplicações.',
+                'Experiência profissional como Desenvolvedor de Software em sistemas web, backend, segurança de aplicações, Linux e AWS.',
             path: '/',
         },
         regulatrack: {
-            title: 'RegulaTrack | Estudo de caso — Igor Andrade',
+            title: 'RegulaTrack | Arquitetura e segurança — Igor Andrade',
             description:
-                'Estudo de caso do RegulaTrack: plataforma de gestão regulatória com Java, Spring Boot, Angular, PostgreSQL e implantação na AWS.',
+                'Arquitetura, decisões técnicas e controles de segurança do RegulaTrack: API REST em Java 21 e Spring Boot, Spring Security, JWT, PostgreSQL/Flyway e AWS.',
             path: '/projetos/regulatrack',
         },
     },
     nav: [
         { label: 'Sobre', fragment: 'sobre' },
         { label: 'Experiência', fragment: 'experiencia' },
-        { label: 'Projetos', fragment: 'projetos' },
-        { label: 'Tecnologias', fragment: 'tecnologias' },
+        { label: 'Estudos', fragment: 'projetos' },
         { label: 'Segurança', fragment: 'seguranca' },
+        { label: 'Tecnologias', fragment: 'tecnologias' },
         { label: 'Contato', fragment: 'contato' },
     ],
     about: [
-        'Trabalho da interface à infraestrutura, integrando APIs e bancos de dados e cuidando de como usuários e sistemas acessam cada recurso.',
-        'Quando uma regra de negócio falha, investigo como o problema afeta o fluxo e valido a correção para preservar o que já funciona em produção.',
-        'Uso ferramentas de IA para apoiar a análise de código, a investigação de falhas, a refatoração e a documentação. Reviso as mudanças e assumo as decisões técnicas.',
+        'Trabalho principalmente no backend e na manutenção de sistemas web já em uso, cuidando de regras de negócio, modelagem relacional e integração entre APIs e interfaces.',
+        'Boa parte da minha rotina envolve investigar falhas reportadas pelos usuários, rastrear inconsistências no banco de dados e corrigir o problema sem quebrar fluxos que já funcionam.',
+        'Ao projetar endpoints ou subir serviços em Linux e nuvem, trato validação de entradas no servidor, permissões por operação e isolamento de credenciais fora do código.',
     ],
     experience: [
         {
@@ -209,12 +235,25 @@ export const sitePt: PortfolioContent = {
             role: 'Analista Desenvolvedor Web',
             organization: 'Assembleia Legislativa do Paraná (via Facilities)',
             summary:
-                'Desenvolvo e mantenho sistemas web que apoiam processos administrativos na Assembleia. Trabalho com Laravel, PHP, React, Inertia e PostgreSQL na evolução de regras de negócio, na integração entre aplicações e na manutenção em produção.',
+                'Desenvolvimento e manutenção de sistemas web administrativos com PHP, Laravel, React, Inertia e PostgreSQL.',
             points: [
-                'Evoluo funcionalidades de ponta a ponta e modernizo aplicações existentes.',
-                'Implemento validações de dados, autenticação, autorização e controle de acesso.',
-                'Investigo falhas de aplicação e inconsistências no banco de dados e mantenho fluxos de geração de PDFs.',
-                'Uso Kali Linux e ferramentas de segurança na análise técnica de aplicações.',
+                'Evolução de funcionalidades do frontend ao banco de dados e atualização gradual de aplicações existentes.',
+                'Implementação de validações no servidor, autenticação, autorização e permissões de acesso.',
+                'Investigação de erros em produção, correção de inconsistências no PostgreSQL e manutenção de geração de PDFs.',
+                'Análise técnica de aplicações usando Kali Linux e ferramentas de segurança.',
+            ],
+        },
+        {
+            period: 'Janeiro de 2025 — Dezembro de 2025',
+            role: 'Técnico de Campo',
+            organization: 'As serviços',
+            summary:
+                'Manutenção de ATMs, cofres inteligentes e sistemas bancários, com diagnóstico de falhas, atualizações de sistema e atendimento técnico em campo.',
+            points: [
+                'Manutenção de caixas eletrônicos (ATMs) e cofres inteligentes.',
+                'Diagnóstico de falhas de hardware e software nos equipamentos.',
+                'Aplicação de atualizações e patches nos sistemas bancários.',
+                'Atendimento técnico em campo para manter a disponibilidade operacional dos equipamentos.',
             ],
         },
         {
@@ -222,11 +261,29 @@ export const sitePt: PortfolioContent = {
             role: 'Desenvolvedor Full Stack',
             organization: 'Apis Solutions',
             summary:
-                'Desenvolvi aplicações web com PHP e Laravel para sistemas de negócio.',
+                'Desenvolvimento e manutenção de aplicações web de negócio com PHP, Laravel e MySQL.',
             points: [
-                'Implementei e mantive funcionalidades que ligavam interfaces e regras de negócio.',
-                'Trabalhei com MySQL para armazenar e consultar os dados das aplicações.',
+                'Implementação de funcionalidades ligando interfaces de usuário às regras de negócio no backend.',
+                'Consultas, persistência e manutenção de dados no MySQL.',
             ],
+        },
+    ],
+    credentials: [
+        {
+            title: 'Ethical Hacker',
+            organization: 'Cisco Networking Academy',
+            period: 'Junho de 2026',
+            href: 'https://www.credly.com/badges/2271ceb0-b06c-4f8c-bdb3-82bb8955e30a',
+            linkLabel: 'Ver credencial',
+            note: 'Fundamentos de avaliação de segurança e análise prática em Kali Linux.',
+        },
+        {
+            title: 'Introduction to Cybersecurity',
+            organization: 'Cisco Networking Academy',
+            period: '15 de junho de 2025',
+            href: 'https://www.credly.com/badges/a89c08a3-adf7-4b22-b316-104fc9b2f1bf',
+            linkLabel: 'Ver credencial',
+            note: 'Fundamentos de cibersegurança, ameaças comuns e proteção de dados.',
         },
     ],
     education: [
@@ -242,7 +299,7 @@ export const sitePt: PortfolioContent = {
         {
             title: 'Full Stack Java',
             description:
-                'Desenvolvimento web Full Stack com Java, da API à interface.',
+                'Desenvolvimento web com Java, APIs REST e persistência de dados.',
             organization: 'EBAC',
             period: 'Julho de 2024 — Outubro de 2025',
             href: 'https://drive.google.com/file/d/1Ca7xHzrcTt5f3pLo9Sua1WgAHXBqRk9r/view',
@@ -251,65 +308,54 @@ export const sitePt: PortfolioContent = {
         {
             title: 'AWS Educate — Emerging Talent Community',
             description:
-                'Comunidade de aprendizagem do AWS Educate para estudantes que desenvolvem conhecimentos em nuvem.',
+                'Programa de formação prática em fundamentos de computação em nuvem AWS.',
             organization: 'Amazon Web Services',
             period: 'Novembro de 2025',
             href: 'https://pages.awseducate.com/ETC_badge.html',
             linkLabel: 'Ver programa',
         },
     ],
-    credentials: [
-        {
-            title: 'Ethical Hacker',
-            organization: 'Cisco Networking Academy',
-            period: 'Junho de 2026',
-            href: 'https://www.credly.com/badges/2271ceb0-b06c-4f8c-bdb3-82bb8955e30a',
-            linkLabel: 'Ver credencial',
-            note: 'Fundamentos de hacking ético e avaliação de segurança, com prática de análise em Kali Linux.',
-        },
-        {
-            title: 'Introduction to Cybersecurity',
-            organization: 'Cisco Networking Academy',
-            period: '15 de junho de 2025',
-            href: 'https://www.credly.com/badges/a89c08a3-adf7-4b22-b316-104fc9b2f1bf',
-            linkLabel: 'Ver credencial',
-            note: 'Fundamentos de cibersegurança, ameaças digitais e proteção de informações.',
-        },
-    ],
     projects: [
         {
             id: 'regulatrack',
-            badge: 'Projeto de destaque',
+            tier: 'featured',
+            badge: 'Projeto autoral · Estudo de caso',
             title: 'RegulaTrack',
-            kicker: 'Plataforma de gestão regulatória',
+            kicker: 'Gestão regulatória com Java 21, Spring Boot, Angular e AWS',
             summary:
-                'Plataforma SaaS para gerenciar empresas, filiais, licenças e documentos, com usuários e permissões por operação.',
+                'Aplicação SaaS que desenvolvi para centralizar empresas, filiais, licenças e documentos, separando API REST e frontend com controle de acesso por operação.',
             problem:
-                'Centralizar os registros regulatórios, acompanhar vencimentos e limitar o acesso conforme as atribuições de cada usuário.',
+                'Organizar cadastros regulatórios e prazos de vencimento definindo com clareza quem pode consultar ou alterar cada registro.',
             contribution:
-                'Desenvolvi a API REST e a interface web, modelei o banco, implementei a autorização e configurei a implantação na AWS com HTTPS.',
+                'Modelei o banco PostgreSQL com Flyway (V1 a V8), desenvolvi a API REST em Spring Boot e a interface em Angular, e configurei o deploy na AWS EC2/RDS com proxy Nginx e HTTPS.',
+            securityControls: [
+                'Spring Security com autenticação JWT validada em todas as rotas protegidas.',
+                'Autorização combinando papel do usuário e permissão específica por operação.',
+                'Versionamento de token para invalidar sessões antigas após troca de senha.',
+                'Token temporário de uso único para recuperação de acesso.',
+                'Validação via DTOs, segredos em variáveis de ambiente fora do Git e configuração de referência para rate limiting no login.',
+            ],
             technologies: [
                 'Java 21',
                 'Spring Boot',
                 'Spring Security',
                 'JWT',
-                'Angular',
-                'TypeScript',
-                'APIs REST',
-                'Swagger/OpenAPI',
                 'PostgreSQL',
                 'Flyway',
+                'Angular',
+                'TypeScript',
+                'OpenAPI',
                 'AWS EC2',
                 'AWS RDS',
                 'Linux',
                 'Nginx',
-                'HTTPS',
+                'HTTPS/TLS',
             ],
-            status: 'Demonstração publicada.',
+            status: 'Demonstração e Swagger/OpenAPI no ar.',
             casePath: '/projetos/regulatrack',
             links: [
                 {
-                    label: 'Estudo de caso',
+                    label: 'Ver estudo de caso',
                     href: '/projetos/regulatrack',
                     internal: true,
                 },
@@ -331,24 +377,57 @@ export const sitePt: PortfolioContent = {
             ],
         },
         {
-            id: 'microservicos',
-            badge: 'Projeto complementar',
-            title: 'Sistema de microserviços',
-            kicker: 'Customer Service e Product Service',
+            id: 'processos',
+            tier: 'production',
+            badge: 'Experiência profissional',
+            title: 'Gestão de processos administrativos',
+            kicker: 'Manutenção de sistemas, regras de estado e geração de PDFs',
             summary:
-                'Serviços de cadastro de clientes e produtos, cada um com API REST, banco PostgreSQL e documentação OpenAPI.',
+                'Manutenção e ajustes em sistemas web usados no dia a dia administrativo, lidando com fluxos de aprovação e emissão de documentos.',
             problem:
-                'Permitir que cada serviço evolua e seja executado de forma independente.',
+                'Manter estados de tramitação e permissões consistentes enquanto os sistemas continuam sendo usados normalmente.',
             contribution:
-                'Implementei as APIs com Spring Data JPA e validação de dados e usei Docker Compose para executar o conjunto localmente.',
+                'Investiguei registros inconsistentes no PostgreSQL, ajustei regras de transição de estado, permissões e fluxos de geração de PDFs.',
+            technologies: ['PHP', 'Laravel', 'PostgreSQL', 'Eloquent'],
+            status: 'Sistemas em uso.',
+            links: [],
+        },
+        {
+            id: 'clinico',
+            tier: 'production',
+            badge: 'Experiência profissional · Legado',
+            title: 'Sistema de gestão clínica',
+            kicker: 'Modernização gradual e migração no PostgreSQL',
+            summary:
+                'Atualização gradual de um sistema legado com módulos de convênios, procedimentos, pagamentos, frequências e anamnese.',
+            problem:
+                'Reorganizar módulos e estrutura de banco sem perder regras de negócio e dados históricos já em operação.',
+            contribution:
+                'Reorganização de código em Laravel/Inertia, criação de migrations no PostgreSQL e revisão das regras de permissão.',
+            technologies: ['Laravel', 'PHP', 'React', 'Inertia', 'PostgreSQL'],
+            status: 'Modernização em andamento.',
+            links: [],
+        },
+        {
+            id: 'microservicos',
+            tier: 'supporting',
+            badge: 'Estudo técnico',
+            title: 'Microserviços (Customer & Product)',
+            kicker: 'APIs Spring Boot isoladas com Docker Compose',
+            summary:
+                'Estudo de separação entre serviços de clientes e produtos, cada um com API REST, banco PostgreSQL próprio e OpenAPI.',
+            problem:
+                'Permitir que cada serviço rode e evolua com persistência separada.',
+            contribution:
+                'APIs em Java 17/Spring Boot 3 e subida do ambiente local via Docker Compose.',
             technologies: [
                 'Java 17',
                 'Spring Boot 3',
                 'PostgreSQL',
                 'Docker',
-                'Swagger/OpenAPI',
+                'OpenAPI',
             ],
-            status: 'Projeto de estudo com execução local.',
+            status: 'Execução local.',
             links: [
                 {
                     label: 'Repositório',
@@ -359,15 +438,17 @@ export const sitePt: PortfolioContent = {
         },
         {
             id: 'autenticare',
-            badge: 'Projeto complementar',
+            tier: 'supporting',
+            badge: 'Estudo técnico',
             title: 'Autenticare Web',
-            kicker: 'Autenticação MERN',
-            summary: 'Aplicação MERN com cadastro, login e rotas protegidas.',
+            kicker: 'Sessão com JWT em cookie HttpOnly',
+            summary:
+                'Aplicação com cadastro, login e rotas protegidas feita para estudar armazenamento de token fora do acesso de scripts no navegador.',
             problem:
-                'Controlar o acesso a áreas restritas e reduzir a exposição do token de sessão a scripts do navegador.',
+                'Reduzir a exposição do token de sessão no cliente durante a autenticação.',
             contribution:
-                'Integrei a interface React à API Express e implementei hash de senhas e autenticação JWT com cookie HttpOnly.',
-            technologies: ['MongoDB', 'Express', 'React', 'Node.js', 'JWT'],
+                'API Express com hash de senha, JWT em cookie HttpOnly e integração com React.',
+            technologies: ['Node.js', 'Express', 'MongoDB', 'React', 'JWT'],
             status: 'Frontend publicado.',
             links: [
                 {
@@ -383,46 +464,17 @@ export const sitePt: PortfolioContent = {
             ],
         },
         {
-            id: 'clinico',
-            badge: 'Legado',
-            title: 'Sistema clínico',
-            kicker: 'Modernização gradual',
-            summary:
-                'Modernização gradual de um sistema legado de gestão clínica, com evolução de módulos, migração de dados e controle de acesso.',
-            problem:
-                'Atualizar a aplicação preservando regras de convênios, procedimentos, pagamentos, frequências e anamnese.',
-            contribution:
-                'Trabalhei na reorganização de módulos, em migrações no PostgreSQL e em ajustes de permissões.',
-            technologies: ['Laravel', 'PHP', 'React', 'Inertia', 'PostgreSQL'],
-            status: 'Modernização em andamento.',
-            links: [],
-        },
-        {
-            id: 'processos',
-            badge: 'Experiência profissional',
-            title: 'Gestão de processos',
-            kicker: 'Manutenção de sistemas existentes',
-            summary:
-                'Manutenção e evolução de sistemas web usados em processos administrativos.',
-            problem:
-                'Manter fluxos com múltiplos estados e documentos consistentes enquanto a aplicação segue em uso.',
-            contribution:
-                'Investiguei inconsistências nos registros e fiz ajustes em permissões, transições de estado e geração de PDFs.',
-            technologies: ['PHP', 'Laravel', 'PostgreSQL', 'Eloquent'],
-            status: 'Aplicações em uso.',
-            links: [],
-        },
-        {
             id: 'momento',
+            tier: 'supporting',
             badge: 'Projeto pessoal',
             title: 'Meu Momento',
-            kicker: 'Aplicação mobile',
+            kicker: 'Aplicativo mobile com armazenamento local',
             summary:
-                'Aplicativo de diário pessoal e pausas guiadas, com armazenamento local e áudio no dispositivo.',
+                'Aplicativo de diário e pausas guiadas sem conta ou sincronização em servidor, mantendo os dados apenas no aparelho.',
             problem:
-                'Permitir registros pessoais e sessões de áudio sem exigir conta ou sincronização com um servidor.',
+                'Permitir uso offline e privacidade sem depender de backend.',
             contribution:
-                'Desenvolvi a interface e os recursos de áudio, configurei o Android e preparei a compilação com EAS Build.',
+                'Interface e áudio em React Native/Expo com build Android via EAS Build.',
             technologies: ['React Native', 'Expo', 'TypeScript', 'EAS Build'],
             status: 'MVP em desenvolvimento.',
             links: [
@@ -436,125 +488,164 @@ export const sitePt: PortfolioContent = {
     ],
     stack: [
         {
-            title: 'Backend',
-            note: 'APIs e regras de negócio.',
+            title: 'Backend e APIs',
+            note: 'Regras de negócio e serviços aplicados no trabalho e em projetos.',
             items: [
                 'Java 21',
                 'Spring Boot',
                 'Spring Security',
-                'JWT',
                 'PHP',
                 'Laravel',
                 'APIs REST',
-                'Controllers e services',
+                'DTOs e Services',
+                'Swagger / OpenAPI',
             ],
         },
         {
-            title: 'Frontend',
-            note: 'Interfaces web e mobile.',
+            title: 'Segurança de aplicações',
+            note: 'Controles em código no trabalho/projetos e estudo em laboratório.',
             items: [
-                'Angular',
-                'TypeScript',
-                'React',
-                'Inertia',
-                'React Native',
-                'Expo',
-                'HTML',
-                'CSS',
+                'OWASP Top 10 (estudo)',
+                'JWT e invalidação de sessão',
+                'Papéis e permissões',
+                'Validação de entradas',
+                'Kali Linux',
+                'Rate limiting',
+                'Variáveis de ambiente',
             ],
         },
         {
-            title: 'Dados',
-            note: 'Persistência, migrações e integridade de dados.',
+            title: 'Bancos de dados',
+            note: 'Modelagem relacional, consultas e migrações.',
             items: [
                 'PostgreSQL',
                 'SQL',
                 'Flyway',
                 'Migrations',
                 'MySQL',
-                'Integridade de registros',
+                'Integridade de dados',
             ],
         },
         {
-            title: 'Cloud e infraestrutura',
-            note: 'Implantação e operação do RegulaTrack.',
-            items: ['AWS EC2', 'AWS RDS', 'Linux', 'Nginx', 'HTTPS/TLS', 'Git'],
-        },
-        {
-            title: 'Segurança no trabalho',
-            note: 'Análise de aplicações e implementação de controles.',
+            title: 'Linux e Cloud',
+            note: 'Configuração de servidor, proxy reverso e deploy do RegulaTrack.',
             items: [
-                'Kali Linux',
-                'Ferramentas de segurança',
-                'Autenticação',
-                'Autorização',
-                'Papéis e permissões',
-                'Proteção de endpoints',
-                'Validação de entradas',
-                'Segredos fora do código',
+                'Linux',
+                'AWS EC2',
+                'AWS RDS',
+                'Nginx',
+                'HTTPS / TLS',
+                'Docker',
+                'Git',
             ],
         },
         {
-            title: 'Estudo em laboratório',
-            note: 'Prática em cursos, CTFs e laboratórios autorizados.',
+            title: 'Investigação e laboratórios',
+            note: 'Depuração de falhas no trabalho e prática em CTFs.',
             items: [
-                'OWASP Top 10',
-                'Segurança de aplicações web',
-                'Investigação de vulnerabilidades',
-                'Análise de requisições HTTP',
-                'CTFs',
+                'Análise de falhas em produção',
+                'Inspeção HTTP',
+                'CTFs (Web, Forense, Reversa)',
+                'Python (scripts)',
+                'Bash e curl',
             ],
+        },
+        {
+            title: 'Frontend',
+            note: 'Interfaces web ligadas às APIs.',
+            items: ['Angular', 'TypeScript', 'React', 'Inertia', 'HTML e CSS'],
         },
     ],
-    securityPoints: [
-        'Autenticação e autorização',
-        'Controle de acesso por papel e permissão',
-        'Validação de entradas e segurança de APIs',
-        'Investigação de vulnerabilidades em ambientes autorizados',
+    securityPillars: [
+        {
+            tag: 'Autorização',
+            title: 'Permissões checadas no servidor',
+            description:
+                'Verificação de papel e permissão por operação na API, sem confiar apenas em rotas ou bloqueios escondidos no frontend.',
+        },
+        {
+            tag: 'Autenticação e sessão',
+            title: 'Sessões, tokens e recuperação de acesso',
+            description:
+                'Uso de JWT com versão de token para encerrar sessões antigas na troca de senha, tokens de recuperação de uso único e cookies HttpOnly em estudos web.',
+        },
+        {
+            tag: 'Validação e APIs',
+            title: 'Validação de entradas e respostas de API',
+            description:
+                'Separação por DTOs, validação de entrada, tratamento de erros sem expor detalhes internos e checagem do corpo das respostas além do status HTTP.',
+        },
+        {
+            tag: 'Infraestrutura',
+            title: 'Linux, HTTPS e proteção de segredos',
+            description:
+                'Proxy reverso Nginx com TLS, credenciais fora do repositório via variáveis de ambiente, rate limiting em autenticação e análise com Kali Linux.',
+        },
     ],
     labs: [
         {
-            name: 'GlacierCTF 2026',
-            category: 'CTF · Web, criptografia e engenharia reversa',
+            name: 'Laboratório de Segurança de APIs',
+            category: 'Laboratório · Segurança de APIs e OWASP',
             objective:
-                'Investiguei desafios de segurança em diferentes categorias da competição.',
-            method: 'Examinei requisições HTTP e artefatos dos desafios.',
-            tools: 'Navegador e ferramentas de análise HTTP.',
+                'Testar como APIs locais reagem a entradas inválidas, tratamento de erro e regras de acesso.',
+            method: 'Scripts comparando status code, corpo da resposta e comportamento real da regra de negócio para diferentes entradas.',
+            tools: 'Bash, Python e curl',
             learning:
-                'A análise de uma aplicação web passa pelo comportamento das requisições e pelo tratamento dos arquivos enviados.',
-            status: 'Relatos publicados.',
+                'Ver só o código de status HTTP não basta; comparar o payload da resposta com a regra esperada mostra onde a validação falhou.',
+            status: 'Código público no GitHub.',
+            href: 'https://github.com/igor-andrade-dev/api-security-testing',
+        },
+        {
+            name: 'GlacierCTF 2026',
+            category: 'CTF · Web, Criptografia e Engenharia Reversa',
+            objective:
+                'Praticar investigação de vulnerabilidades em desafios web, criptografia e engenharia reversa.',
+            method: 'Análise de requisições HTTP, cabeçalhos, envio de arquivos e artefatos dos desafios, com registro do passo a passo.',
+            tools: 'Navegador e análise de requisições HTTP',
+            learning:
+                'Grande parte das falhas web aparece em detalhes do tratamento de requisições e na forma como arquivos enviados são processados.',
+            status: 'Writeups publicados.',
             href: 'https://github.com/igor-andrade-dev/ctf-writeups/tree/main/GlacierCTF-2026',
         },
         {
             name: 'SpookyCTF 2026',
-            category: 'CTF · Forense, criptografia, engenharia reversa e web',
-            objective: 'Pratiquei a análise de tráfego, arquivos e binários.',
-            method: 'Registrei as observações e o resultado de cada desafio.',
+            category: 'CTF · Forense, Criptografia, Reversa e Web',
+            objective:
+                'Análise de tráfego de rede, arquivos e binários em desafios de investigação.',
+            method: 'Organização de evidências, teste de hipóteses e scripts simples em Python para extrair ou decodificar dados.',
             tools: 'Python',
             learning:
-                'Organizar evidências ajuda a retomar a investigação e a identificar hipóteses que ainda precisam de testes.',
-            status: 'Relatos publicados.',
+                'Manter as evidências organizadas e automatizar tarefas repetitivas com Python evita retrabalho durante a investigação.',
+            status: 'Writeups publicados.',
             href: 'https://github.com/igor-andrade-dev/ctf-writeups/tree/main/SpookyCTF-2026',
-        },
-        {
-            name: 'Laboratório de APIs',
-            category: 'Segurança de APIs',
-            objective:
-                'Avaliei respostas HTTP e validação de entradas em aplicações locais.',
-            method: 'Comparei o comportamento das respostas com o resultado esperado para cada entrada.',
-            tools: 'Bash, Python e curl.',
-            learning:
-                'O código de status orienta a análise. O corpo da resposta e a regra da aplicação ajudam a interpretar o resultado.',
-            status: 'Laboratório local com código público.',
-            href: 'https://github.com/igor-andrade-dev/api-security-testing',
         },
     ],
     flow: [
-        { label: 'Pessoa usuária', detail: 'Navegador' },
-        { label: 'Angular', detail: 'Frontend e TypeScript' },
-        { label: 'HTTPS', detail: 'Proxy Nginx e TLS' },
-        { label: 'Spring Boot', detail: 'API REST em Java 21' },
-        { label: 'PostgreSQL', detail: 'AWS RDS e Flyway' },
+        {
+            layer: 'Cliente',
+            label: 'Angular',
+            detail: 'SPA, route guards e interceptor JWT',
+            protocol: 'HTTPS',
+        },
+        {
+            layer: 'Borda · EC2',
+            label: 'Nginx',
+            detail: 'Proxy reverso e terminação TLS',
+            protocol: 'HTTP local',
+            boundary: true,
+        },
+        {
+            layer: 'Backend · EC2',
+            label: 'Spring Boot',
+            detail: 'Java 21, API REST, Spring Security e JWT',
+            protocol: 'JDBC / SQL',
+            boundary: true,
+        },
+        {
+            layer: 'Dados · AWS RDS',
+            label: 'PostgreSQL',
+            detail: 'Banco relacional com migrações Flyway',
+        },
     ],
     migrations: [
         'Empresas e filiais',
@@ -568,7 +659,7 @@ export const sitePt: PortfolioContent = {
     ],
     ui: {
         skip: 'Ir para o conteúdo',
-        wordmark: 'Software, cloud e segurança',
+        wordmark: 'Backend · AppSec · Linux & Cloud',
         language: 'Idioma',
         menu: 'Menu',
         close: 'Fechar',
@@ -576,87 +667,107 @@ export const sitePt: PortfolioContent = {
         resume: 'Currículo',
         resumePt: 'Português (PDF)',
         resumeEn: 'Inglês (PDF)',
-        viewProjects: 'Ver projetos',
-        downloadResume: 'Baixar currículo',
-        contactCta: 'Entrar em contato',
+        viewExperience: 'Ver experiência',
+        viewStudies: 'Ver estudos técnicos',
+        downloadResume: 'Currículo (PDF)',
+        contactCta: 'Contato',
         photoAlt: 'Retrato de Igor Andrade',
         aboutTitle: 'Como trabalho',
         experienceTitle: 'Experiência',
+        experienceIntro:
+            'Atuação no desenvolvimento e na manutenção de sistemas web em uso, investigação de falhas e análise técnica.',
+        credentialsTitle: 'Credenciais',
         educationTitle: 'Formação',
-        credentialsTitle: 'Credenciais de cursos',
-        projectsTitle: 'Projetos',
+        projectsTitle: 'Estudos técnicos e sistemas',
+        projectsIntro:
+            'Sistemas mantidos na experiência profissional, meu projeto autoral mais completo (RegulaTrack) e estudos técnicos.',
+        productionTitle: 'Sistemas do trabalho',
+        supportingTitle: 'Outros projetos e estudos',
         problem: 'Problema',
-        contribution: 'Minha contribuição',
+        contribution: 'O que implementei',
+        architectureLabel: 'Fluxo de arquitetura',
+        securityControlsLabel: 'Controles de segurança implementados',
         state: 'Situação',
         stackTitle: 'Tecnologias',
+        stackIntro:
+            'Ferramentas que utilizo no trabalho, em projetos próprios e em estudos de laboratório.',
         securityTitle: 'Segurança de aplicações',
         securityBody: [
-            'Ao desenvolver uma funcionalidade, avalio quem pode acessá-la, quais dados entram na aplicação e como a API aplica as permissões.',
-            'Complemento o uso profissional de ferramentas de segurança com estudos do OWASP Top 10, testes em laboratórios autorizados e desafios CTF.',
+            'Ao construir uma funcionalidade, trato segurança no código e na configuração: quem pode chamar cada endpoint, o que é validado no servidor e como sessões e segredos são guardados.',
+            'No trabalho uso ferramentas de análise em Kali Linux, e em estudos próprios pratico com o OWASP Top 10, testes locais de APIs e desafios CTF documentados no GitHub.',
         ],
-        labsTitle: 'Laboratórios de segurança e CTFs',
+        labsTitle: 'Laboratórios e CTFs',
         labsIntro:
-            'Prática com desafios de competição e análise de APIs em ambiente local.',
+            'Prática em ambientes autorizados e competições, separada dos sistemas do trabalho.',
         objective: 'Objetivo',
-        investigation: 'Investigação',
+        investigation: 'Como investiguei',
         tools: 'Ferramentas',
-        learning: 'Aprendizado',
-        openMaterial: 'Ver material',
+        learning: 'O que aprendi',
+        openMaterial: 'Ver material no GitHub',
         contactTitle: 'Contato',
         contactBody:
-            'Estou aberto a conversar sobre oportunidades em desenvolvimento de software, backend Java e segurança de aplicações.',
+            'Aberto a oportunidades nas áreas de Backend, Application Security e Security Engineering.',
         currentResume: 'Currículo em português',
         email: 'E-mail',
     },
     caseStudy: {
-        back: 'Voltar aos projetos',
-        badge: 'Projeto de destaque',
-        lede: 'Uma plataforma de gestão regulatória para acompanhar licenças e documentos por empresa e filial, com controle de acesso por operação.',
+        back: 'Voltar para o portfólio',
+        badge: 'Projeto autoral · Estudo de caso',
+        lede: 'Plataforma que construí para gerenciar empresas, filiais, licenças e documentos, aplicando autorização por operação e deploy em Linux na AWS.',
         repo: 'Repositório',
         demo: 'Demonstração',
         problemTitle: 'Problema',
         problem:
-            'Quando cadastros e documentos ficam dispersos, acompanhar vencimentos e definir quem pode atualizar cada registro exige conciliar informações de várias fontes.',
+            'Quando cadastros e documentos ficam espalhados, acompanhar vencimentos e limitar quem pode consultar ou alterar cada registro fica difícil de controlar.',
         goalTitle: 'Objetivo',
-        goal: 'Reunir esses fluxos em uma aplicação web com API documentada, banco versionado e implantação com HTTPS.',
-        architectureTitle: 'Arquitetura',
+        goal: 'Reunir esses fluxos em uma API REST documentada, com regras de permissão explícitas, banco versionado e publicação com HTTPS.',
+        architectureTitle: 'Arquitetura e fluxo da requisição',
         architecture:
-            'A interface Angular consome a API REST em Spring Boot. O Nginx recebe as conexões HTTPS e a API concentra as regras de negócio e o acesso ao PostgreSQL.',
-        authTitle: 'Autenticação e autorização',
+            'A interface Angular conversa com a API REST em Spring Boot através do Nginx com HTTPS. A API concentra as regras de negócio, a checagem de permissões e o acesso ao PostgreSQL.',
+        authTitle: 'Autenticação e controle de acesso',
         auth: [
-            'A API usa Spring Security para autenticar o usuário e validar o JWT a cada requisição protegida.',
-            'O papel define o perfil de acesso, e as permissões determinam as operações que cada usuário pode executar. A recuperação de acesso usa um token temporário de uso único e a troca de credencial invalida sessões antigas.',
+            'O Spring Security autentica o usuário e valida o token JWT em cada rota protegida, verificando o papel e a permissão específica da operação.',
+            'A recuperação de acesso gera um token temporário de uso único, e a troca de senha incrementa a versão de token para encerrar sessões anteriores.',
         ],
-        featuresTitle: 'O que implementei',
+        securityControlsTitle: 'Controles de segurança implementados',
+        securityControls: [
+            'Autorização no servidor por papel e por operação em cada endpoint protegido.',
+            'Invalidação de sessões antigas via versão de token ao alterar credenciais.',
+            'Tokens temporários de uso único para recuperação de acesso.',
+            'Validação de entradas por DTOs e respostas de erro padronizadas.',
+            'Segredos de produção passados por variáveis de ambiente fora do Git.',
+            'Configuração de referência no repositório para limitar requisições nas rotas de autenticação.',
+        ],
+        featuresTitle: 'O que foi implementado',
         features: [
-            'Empresas e filiais, com associação entre elas.',
-            'Licenças com estados de ativa, a vencer, vencida e pendente.',
-            'Documentos vinculados à licença.',
-            'Usuários, papéis e permissões.',
+            'Cadastro de empresas e filiais com vínculo entre elas.',
+            'Controle de licenças nos estados ativa, a vencer, vencida e pendente.',
+            'Anexo e gestão de documentos vinculados às licenças.',
+            'Cadastro de usuários, papéis e permissões.',
             'Painel com totais operacionais.',
-            'Recuperação de acesso e documentação OpenAPI.',
+            'Recuperação de acesso e documentação OpenAPI/Swagger.',
         ],
-        databaseTitle: 'Banco de dados',
+        databaseTitle: 'Banco de dados e migrações',
         database:
-            'Modelei o banco em PostgreSQL e usei o Flyway para versionar as mudanças de esquema, do cadastro inicial ao controle de sessões.',
-        infraTitle: 'Infraestrutura',
+            'Modelei o banco em PostgreSQL e usei o Flyway para versionar cada alteração de esquema, desde as tabelas iniciais até o controle de versão de token.',
+        infraTitle: 'Infraestrutura e deploy',
         infra: [
-            'Implantei a API como serviço Linux na AWS EC2, com Nginx como proxy HTTPS. O PostgreSQL roda na AWS RDS.',
-            'A configuração usa variáveis de ambiente para segredos de produção, e o repositório inclui uma configuração de referência para limitar requisições nas rotas de autenticação.',
+            'A API roda como serviço Linux em uma instância AWS EC2, com Nginx fazendo proxy reverso HTTPS, e o PostgreSQL fica no AWS RDS.',
+            'As chaves e configurações de produção ficam em variáveis de ambiente no servidor, sem passar pelo repositório.',
         ],
-        decisionsTitle: 'Decisões',
+        decisionsTitle: 'Decisões técnicas',
         decisions: [
-            'Frontend e backend separados, com contrato REST.',
-            'DTO, validação e tratamento de erro na API.',
-            'Guards e interceptor de JWT no Angular.',
-            'Permissão por operação, além do papel.',
-            'Configuração sensível fora do Git.',
+            'Frontend Angular e backend Spring Boot separados por contrato REST/OpenAPI.',
+            'Uso de DTOs na API para não expor entidades do banco diretamente.',
+            'Route guards e interceptor JWT no Angular apenas para fluxo de tela, mantendo a validação real no backend.',
+            'Permissão por operação além do papel geral.',
+            'Configurações sensíveis mantidas fora do Git.',
         ],
-        learningTitle: 'Aprendizados e próximos passos',
+        learningTitle: 'O que o deploy trouxe de aprendizado',
         learning: [
-            'A implantação me ajudou a perceber como decisões de autorização, configuração e migração de dados afetam a operação do sistema.',
-            'Os próximos passos incluem ampliar a cobertura de testes, implementar paginação e melhorar a observabilidade e a integração contínua.',
+            'Subir e manter a aplicação no ar mostrou na prática como decisões de permissão, migração de banco e configuração de ambiente impactam a operação.',
+            'Como evolução, pretendo ampliar os testes automatizados, adicionar paginação nas listagens e melhorar logs e integração contínua.',
         ],
-        talk: 'Falar sobre o projeto',
+        talk: 'Conversar sobre o projeto',
     },
 };

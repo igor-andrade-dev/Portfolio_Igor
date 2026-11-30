@@ -25,13 +25,17 @@ export class AppComponent {
         const document = inject(DOCUMENT);
         inject(ViewportScroller).setOffset(() => [
             0,
-            (document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0) + 16,
+            (document.querySelector('.site-header')?.getBoundingClientRect()
+                .height ?? 72) + 24,
         ]);
 
         this.router.events
             .pipe(
-                filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-                takeUntilDestroyed(this.destroyRef),
+                filter(
+                    (event): event is NavigationEnd =>
+                        event instanceof NavigationEnd
+                ),
+                takeUntilDestroyed(this.destroyRef)
             )
             .subscribe(() => this.path.set(this.currentPath()));
 

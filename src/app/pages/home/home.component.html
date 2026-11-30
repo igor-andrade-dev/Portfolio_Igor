@@ -1,16 +1,22 @@
 <section class="hero" id="inicio">
     <div class="frame hero-grid">
         <div class="hero-copy">
-            <h1>Igor Andrade</h1>
             <p class="role">{{ text().role }}</p>
+            <h1>{{ text().name }}</h1>
             <p class="hero-statement">{{ text().impact }}</p>
             <p class="lede">{{ text().heroDescription }}</p>
             <div class="actions">
                 <a
                     class="button button-primary"
                     routerLink="/"
+                    fragment="experiencia"
+                    >{{ text().ui.viewExperience }}</a
+                >
+                <a
+                    class="button button-secondary"
+                    routerLink="/"
                     fragment="projetos"
-                    >{{ text().ui.viewProjects }}</a
+                    >{{ text().ui.viewStudies }}</a
                 >
                 <a
                     class="button button-secondary"
@@ -63,15 +69,20 @@
     <div class="frame">
         <div class="section-heading">
             <h2>{{ text().ui.experienceTitle }}</h2>
+            <p>{{ text().ui.experienceIntro }}</p>
         </div>
 
         <ol class="timeline">
             @for (job of text().experience; track job.organization) {
                 <li>
-                    <p class="period">{{ job.period }}</p>
-                    <h3>{{ job.role }}</h3>
-                    <p class="org">{{ job.organization }}</p>
-                    <p>{{ job.summary }}</p>
+                    <div class="timeline-head">
+                        <div>
+                            <h3>{{ job.role }}</h3>
+                            <p class="org">{{ job.organization }}</p>
+                        </div>
+                        <p class="period">{{ job.period }}</p>
+                    </div>
+                    <p class="timeline-summary">{{ job.summary }}</p>
                     <ul>
                         @for (point of job.points; track point) {
                             <li>{{ point }}</li>
@@ -81,15 +92,18 @@
             }
         </ol>
 
-        <div class="education">
-            <h3>{{ text().ui.educationTitle }}</h3>
-            <ul>
-                @for (item of text().education; track item.title) {
-                    <li>
-                        <strong>{{ item.title }}</strong>
-                        <span>{{ item.organization }} · {{ item.period }}</span>
-                        <p>{{ item.description }}</p>
-                        @if (item.href) {
+        <div class="credentials-grid">
+            <div class="education">
+                <h3>{{ text().ui.credentialsTitle }}</h3>
+                <ul>
+                    @for (item of text().credentials; track item.href) {
+                        <li>
+                            <strong>{{ item.title }}</strong>
+                            <span
+                                >{{ item.organization }} ·
+                                {{ item.period }}</span
+                            >
+                            <p>{{ item.note }}</p>
                             <a
                                 [href]="item.href"
                                 [attr.aria-label]="
@@ -99,32 +113,37 @@
                                 rel="noopener noreferrer"
                                 >{{ item.linkLabel }}</a
                             >
-                        }
-                    </li>
-                }
-            </ul>
-        </div>
+                        </li>
+                    }
+                </ul>
+            </div>
 
-        <div class="education">
-            <h3>{{ text().ui.credentialsTitle }}</h3>
-            <ul>
-                @for (item of text().credentials; track item.href) {
-                    <li>
-                        <strong>{{ item.title }}</strong>
-                        <span>{{ item.organization }} · {{ item.period }}</span>
-                        <p>{{ item.note }}</p>
-                        <a
-                            [href]="item.href"
-                            [attr.aria-label]="
-                                item.linkLabel + ': ' + item.title
-                            "
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            >{{ item.linkLabel }}</a
-                        >
-                    </li>
-                }
-            </ul>
+            <div class="education">
+                <h3>{{ text().ui.educationTitle }}</h3>
+                <ul>
+                    @for (item of text().education; track item.title) {
+                        <li>
+                            <strong>{{ item.title }}</strong>
+                            <span
+                                >{{ item.organization }} ·
+                                {{ item.period }}</span
+                            >
+                            <p>{{ item.description }}</p>
+                            @if (item.href) {
+                                <a
+                                    [href]="item.href"
+                                    [attr.aria-label]="
+                                        item.linkLabel + ': ' + item.title
+                                    "
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >{{ item.linkLabel }}</a
+                                >
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
         </div>
     </div>
 </section>
@@ -133,56 +152,201 @@
     <div class="frame">
         <div class="section-heading">
             <h2>{{ text().ui.projectsTitle }}</h2>
+            <p>{{ text().ui.projectsIntro }}</p>
         </div>
 
-        <div class="project-list">
-            @for (project of text().projects; track project.id) {
-                <article
-                    class="project"
-                    [class.project-featured]="project.id === 'regulatrack'"
-                >
-                    <header>
-                        @if (project.id === 'regulatrack') {
-                            <p class="badge">{{ project.badge }}</p>
-                        }
-                        <h3>{{ project.title }}</h3>
-                        <p class="kicker">{{ project.kicker }}</p>
-                    </header>
-                    <p>{{ project.summary }}</p>
-                    <dl>
-                        <div>
-                            <dt>{{ text().ui.problem }}</dt>
-                            <dd>{{ project.problem }}</dd>
+        @if (featuredProject(); as featured) {
+            <article class="project project-featured">
+                <div class="featured-header">
+                    <div>
+                        <p class="badge">{{ featured.badge }}</p>
+                        <h3>{{ featured.title }}</h3>
+                        <p class="kicker">{{ featured.kicker }}</p>
+                    </div>
+                    <p class="status-pill">{{ featured.status }}</p>
+                </div>
+
+                <p class="featured-summary">{{ featured.summary }}</p>
+
+                <div class="featured-columns">
+                    <div class="featured-details">
+                        <dl>
+                            <div>
+                                <dt>{{ text().ui.problem }}</dt>
+                                <dd>{{ featured.problem }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ text().ui.contribution }}</dt>
+                                <dd>{{ featured.contribution }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    @if (featured.securityControls?.length) {
+                        <div class="security-box">
+                            <h4>{{ text().ui.securityControlsLabel }}</h4>
+                            <ul>
+                                @for (
+                                    control of featured.securityControls;
+                                    track control
+                                ) {
+                                    <li>{{ control }}</li>
+                                }
+                            </ul>
                         </div>
-                        <div>
-                            <dt>{{ text().ui.contribution }}</dt>
-                            <dd>{{ project.contribution }}</dd>
-                        </div>
-                        <div>
-                            <dt>{{ text().ui.state }}</dt>
-                            <dd>{{ project.status }}</dd>
-                        </div>
-                    </dl>
-                    <ul class="tags">
-                        @for (tech of project.technologies; track tech) {
-                            <li>{{ tech }}</li>
-                        }
-                    </ul>
-                    @if (project.links.length) {
-                        <div class="actions">
-                            @for (link of project.links; track link.href) {
-                                @if (link.internal) {
-                                    <a
-                                        class="button button-secondary"
-                                        [routerLink]="link.href"
-                                        [attr.aria-label]="
-                                            link.label + ': ' + project.title
-                                        "
-                                        >{{ link.label }}</a
+                    }
+                </div>
+
+                <div class="arch-diagram-wrap">
+                    <p class="arch-diagram-label">
+                        {{ text().ui.architectureLabel }}
+                    </p>
+                    <ol
+                        class="arch-diagram"
+                        [attr.aria-label]="text().ui.architectureLabel"
+                    >
+                        @for (
+                            node of text().flow;
+                            track node.label;
+                            let last = $last
+                        ) {
+                            <li class="arch-step">
+                                <div
+                                    class="arch-node"
+                                    [class.arch-node-boundary]="node.boundary"
+                                >
+                                    <span class="arch-layer">{{
+                                        node.layer
+                                    }}</span>
+                                    <strong>{{ node.label }}</strong>
+                                    <span class="arch-detail">{{
+                                        node.detail
+                                    }}</span>
+                                </div>
+                                @if (!last) {
+                                    <div
+                                        class="arch-connector"
+                                        aria-hidden="true"
                                     >
-                                } @else {
+                                        @if (node.protocol) {
+                                            <span class="arch-proto">{{
+                                                node.protocol
+                                            }}</span>
+                                        }
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            width="18"
+                                            height="18"
+                                            fill="none"
+                                        >
+                                            <path
+                                                d="M4 12h14m0 0-5-5m5 5-5 5"
+                                                stroke="currentColor"
+                                                stroke-width="1.8"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+                                    </div>
+                                }
+                            </li>
+                        }
+                    </ol>
+                </div>
+
+                <ul class="tags">
+                    @for (tech of featured.technologies; track tech) {
+                        <li>{{ tech }}</li>
+                    }
+                </ul>
+
+                @if (featured.links.length) {
+                    <div class="actions">
+                        @for (link of featured.links; track link.href) {
+                            @if (link.internal) {
+                                <a
+                                    class="button button-primary"
+                                    [routerLink]="link.href"
+                                    [attr.aria-label]="
+                                        link.label + ': ' + featured.title
+                                    "
+                                    >{{ link.label }}</a
+                                >
+                            } @else {
+                                <a
+                                    class="button button-secondary"
+                                    [href]="link.href"
+                                    [attr.aria-label]="
+                                        link.label + ': ' + featured.title
+                                    "
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >{{ link.label }}</a
+                                >
+                            }
+                        }
+                    </div>
+                }
+            </article>
+        }
+
+        <div class="project-group">
+            <h3 class="group-title">{{ text().ui.productionTitle }}</h3>
+            <div class="project-list">
+                @for (project of productionProjects(); track project.id) {
+                    <article class="project">
+                        <header>
+                            <p class="badge">{{ project.badge }}</p>
+                            <h4>{{ project.title }}</h4>
+                            <p class="kicker">{{ project.kicker }}</p>
+                        </header>
+                        <p>{{ project.summary }}</p>
+                        <dl>
+                            <div>
+                                <dt>{{ text().ui.problem }}</dt>
+                                <dd>{{ project.problem }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ text().ui.contribution }}</dt>
+                                <dd>{{ project.contribution }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ text().ui.state }}</dt>
+                                <dd>{{ project.status }}</dd>
+                            </div>
+                        </dl>
+                        <ul class="tags">
+                            @for (tech of project.technologies; track tech) {
+                                <li>{{ tech }}</li>
+                            }
+                        </ul>
+                    </article>
+                }
+            </div>
+        </div>
+
+        <div class="project-group">
+            <h3 class="group-title muted-title">
+                {{ text().ui.supportingTitle }}
+            </h3>
+            <div class="supporting-grid">
+                @for (project of supportingProjects(); track project.id) {
+                    <article class="project project-compact">
+                        <header>
+                            <p class="compact-badge">{{ project.badge }}</p>
+                            <h4>{{ project.title }}</h4>
+                            <p class="kicker">{{ project.kicker }}</p>
+                        </header>
+                        <p>{{ project.summary }}</p>
+                        <ul class="tags tags-compact">
+                            @for (tech of project.technologies; track tech) {
+                                <li>{{ tech }}</li>
+                            }
+                        </ul>
+                        @if (project.links.length) {
+                            <div class="compact-links">
+                                @for (link of project.links; track link.href) {
                                     <a
-                                        class="button button-ghost"
                                         [href]="link.href"
                                         [attr.aria-label]="
                                             link.label + ': ' + project.title
@@ -192,19 +356,88 @@
                                         >{{ link.label }}</a
                                     >
                                 }
-                            }
-                        </div>
-                    }
-                </article>
-            }
+                            </div>
+                        }
+                    </article>
+                }
+            </div>
         </div>
     </div>
 </section>
 
-<section class="section section-alt" id="tecnologias">
+<section class="section section-alt" id="seguranca">
+    <div class="frame">
+        <div class="security-intro">
+            <div>
+                <h2>{{ text().ui.securityTitle }}</h2>
+            </div>
+            <div class="prose">
+                @for (paragraph of text().ui.securityBody; track paragraph) {
+                    <p>{{ paragraph }}</p>
+                }
+            </div>
+        </div>
+
+        <div class="pillar-grid">
+            @for (pillar of text().securityPillars; track pillar.title) {
+                <article class="pillar-card">
+                    <p class="badge">{{ pillar.tag }}</p>
+                    <h3>{{ pillar.title }}</h3>
+                    <p>{{ pillar.description }}</p>
+                </article>
+            }
+        </div>
+
+        <div class="labs-block" id="laboratorios">
+            <div class="labs-header">
+                <h3>{{ text().ui.labsTitle }}</h3>
+                <p>{{ text().ui.labsIntro }}</p>
+            </div>
+            <div class="lab-grid">
+                @for (lab of text().labs; track lab.name) {
+                    <article>
+                        <p class="badge">{{ lab.category }}</p>
+                        <h4>{{ lab.name }}</h4>
+                        <dl>
+                            <div>
+                                <dt>{{ text().ui.objective }}</dt>
+                                <dd>{{ lab.objective }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ text().ui.investigation }}</dt>
+                                <dd>{{ lab.method }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ text().ui.tools }}</dt>
+                                <dd>{{ lab.tools }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ text().ui.learning }}</dt>
+                                <dd>{{ lab.learning }}</dd>
+                            </div>
+                        </dl>
+                        <p class="status">{{ lab.status }}</p>
+                        <a
+                            [href]="lab.href"
+                            [attr.aria-label]="
+                                text().ui.openMaterial + ': ' + lab.name
+                            "
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >{{ text().ui.openMaterial }}</a
+                        >
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="tecnologias">
     <div class="frame">
         <div class="section-heading">
             <h2>{{ text().ui.stackTitle }}</h2>
+            <p>{{ text().ui.stackIntro }}</p>
         </div>
         <div class="stack-grid">
             @for (group of text().stack; track group.title) {
@@ -222,71 +455,12 @@
     </div>
 </section>
 
-<section class="section" id="seguranca">
-    <div class="frame security">
-        <div>
-            <h2>{{ text().ui.securityTitle }}</h2>
-            @for (paragraph of text().ui.securityBody; track paragraph) {
-                <p>{{ paragraph }}</p>
-            }
-        </div>
-        <ul class="security-list">
-            @for (point of text().securityPoints; track point) {
-                <li>{{ point }}</li>
-            }
-        </ul>
-    </div>
-</section>
-
-<section class="section section-alt" id="laboratorios">
-    <div class="frame">
-        <div class="section-heading">
-            <h2>{{ text().ui.labsTitle }}</h2>
-            <p>{{ text().ui.labsIntro }}</p>
-        </div>
-        <div class="lab-grid">
-            @for (lab of text().labs; track lab.name) {
-                <article>
-                    <p class="badge">{{ lab.category }}</p>
-                    <h3>{{ lab.name }}</h3>
-                    <dl>
-                        <div>
-                            <dt>{{ text().ui.objective }}</dt>
-                            <dd>{{ lab.objective }}</dd>
-                        </div>
-                        <div>
-                            <dt>{{ text().ui.investigation }}</dt>
-                            <dd>{{ lab.method }}</dd>
-                        </div>
-                        <div>
-                            <dt>{{ text().ui.tools }}</dt>
-                            <dd>{{ lab.tools }}</dd>
-                        </div>
-                        <div>
-                            <dt>{{ text().ui.learning }}</dt>
-                            <dd>{{ lab.learning }}</dd>
-                        </div>
-                    </dl>
-                    <p class="status">{{ lab.status }}</p>
-                    <a
-                        [href]="lab.href"
-                        [attr.aria-label]="
-                            text().ui.openMaterial + ': ' + lab.name
-                        "
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >{{ text().ui.openMaterial }}</a
-                    >
-                </article>
-            }
-        </div>
-    </div>
-</section>
-
-<section class="section contact" id="contato">
+<section class="section section-alt contact" id="contato">
     <div class="frame contact-panel">
-        <h2>{{ text().ui.contactTitle }}</h2>
-        <p>{{ text().ui.contactBody }}</p>
+        <div>
+            <h2>{{ text().ui.contactTitle }}</h2>
+            <p>{{ text().ui.contactBody }}</p>
+        </div>
         <div class="actions">
             <a class="button button-primary" href="mailto:{{ text().email }}">{{
                 text().email

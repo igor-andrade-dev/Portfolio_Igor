@@ -34,21 +34,64 @@
     </header>
 
     <section class="section">
-        <div class="frame case-grid">
-            <div>
-                <h2>{{ text().caseStudy.problemTitle }}</h2>
-                <p>{{ text().caseStudy.problem }}</p>
-                <h2>{{ text().caseStudy.goalTitle }}</h2>
-                <p>{{ text().caseStudy.goal }}</p>
+        <div class="frame">
+            <div class="case-grid">
+                <div>
+                    <h2>{{ text().caseStudy.problemTitle }}</h2>
+                    <p>{{ text().caseStudy.problem }}</p>
+                </div>
+                <div>
+                    <h2>{{ text().caseStudy.goalTitle }}</h2>
+                    <p>{{ text().caseStudy.goal }}</p>
+                </div>
             </div>
-            <div>
+
+            <div class="case-arch">
                 <h2>{{ text().caseStudy.architectureTitle }}</h2>
                 <p>{{ text().caseStudy.architecture }}</p>
-                <ol class="flow">
-                    @for (step of text().flow; track step.label) {
-                        <li>
-                            <strong>{{ step.label }}</strong>
-                            <span>{{ step.detail }}</span>
+                <ol
+                    class="arch-diagram"
+                    [attr.aria-label]="text().caseStudy.architectureTitle"
+                >
+                    @for (
+                        node of text().flow;
+                        track node.label;
+                        let last = $last
+                    ) {
+                        <li class="arch-step">
+                            <div
+                                class="arch-node"
+                                [class.arch-node-boundary]="node.boundary"
+                            >
+                                <span class="arch-layer">{{ node.layer }}</span>
+                                <strong>{{ node.label }}</strong>
+                                <span class="arch-detail">{{
+                                    node.detail
+                                }}</span>
+                            </div>
+                            @if (!last) {
+                                <div class="arch-connector" aria-hidden="true">
+                                    @if (node.protocol) {
+                                        <span class="arch-proto">{{
+                                            node.protocol
+                                        }}</span>
+                                    }
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="18"
+                                        height="18"
+                                        fill="none"
+                                    >
+                                        <path
+                                            d="M4 12h14m0 0-5-5m5 5-5 5"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </div>
+                            }
                         </li>
                     }
                 </ol>
@@ -63,6 +106,15 @@
                 @for (paragraph of text().caseStudy.auth; track paragraph) {
                     <p>{{ paragraph }}</p>
                 }
+                <h2>{{ text().caseStudy.securityControlsTitle }}</h2>
+                <ul class="plain-list">
+                    @for (
+                        item of text().caseStudy.securityControls;
+                        track item
+                    ) {
+                        <li>{{ item }}</li>
+                    }
+                </ul>
             </div>
             <div>
                 <h2>{{ text().caseStudy.featuresTitle }}</h2>
